@@ -93,7 +93,8 @@
     if (keyboard) (target ? $('close') : openButton).focus({preventScroll:true});
   }
 
-  function run(end) {
+  function run(end, gesture = true) {
+    if (end && gesture) spatial?.requestTilt();
     cancelAnimationFrame(frame);
     target = end;
     const start = progress;
@@ -160,7 +161,7 @@
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
   window.addEventListener('wheel', e => {
-    if (!target && !frame && !drag && !e.ctrlKey && e.deltaY > 8) run(1);
+    if (!target && !frame && !drag && !e.ctrlKey && e.deltaY > 8) run(1, false);
   }, {passive:true});
   window.addEventListener('keydown', e => {
     keyboard = true;

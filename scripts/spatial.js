@@ -100,7 +100,7 @@
       return 0xff000000|rb|green;
     }
     const draw=(x,y)=>{
-      const dx=x*w*.019, dy=y*h*.018;
+      const dx=x*w*.028, dy=y*h*.026;
       for(let j=0,i=0;j<h;j++) {
         const ey=dy*Math.min(1,j/25,(h-1-j)/25);
         for(let k=0;k<w;k++,i++) {
@@ -262,7 +262,7 @@
     gl.clearColor(0,0,0,0);
 
     return function draw(x, y) {
-      const dx = x*.031, dy = -y*.028;
+      const dx = x*.045, dy = -y*.039;
       gl.bindFramebuffer(gl.FRAMEBUFFER,buffer);
       gl.viewport(0,0,cols*2,rows*2);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -301,7 +301,7 @@
     const orientation = window.DeviceOrientationEvent;
     let ask = coarse && window.isSecureContext && typeof orientation?.requestPermission === 'function';
     let denied = false, enabled = !motionPreference.matches, firstLook = true;
-    let width, rotation, active = false, ref, drag, draw, pending, failed = false;
+    let mouse, requesting = false, width, rotation, active = false, ref, drag, draw, pending, failed = false;
     let x = 0, y = 0, aimX = 0, aimY = 0, frame = 0, last = 0;
     function label() {
       const text = ask ? words.allow : (enabled ? words.on : words.off);
@@ -383,27 +383,42 @@
         drag=null;
       }
     }
-    button.addEventListener('click',async () => {
-      if (ask) {
-        try {
-          denied=await orientation.requestPermission() !== 'granted';
-        } catch { denied=true; }
-        ask=false;
-        enabled=true;
-        notice(denied ? words.drag : words.tilt);
-      } else {
-        enabled=!enabled;
+    // Request during the opening gesture, before the animation consumes activation.
+    async function requestTilt() {
+      if (!ask || requesting || !enabled) return;
+      requesting = true;
+      try {
+        denied = await orientation.requestPermission() !== 'granted';
+        ask = false;
+      } catch (error) {
+        // A browser may require a direct tap instead of a swipe.
+        if (error.name !== 'NotAllowedError') { denied=true; ask=false; }
+      } finally {
+        requesting = false;
+        update();
+        if (active) notice(ask ? words.hint : denied ? words.drag : words.tilt);
       }
+    }
+    button.addEventListener('click', () => {
+      if (ask) { enabled=true; requestTilt(); return; }
+      enabled=!enabled;
       update();
     });
+    function followMouse() {
+      if (!mouse || !active || !enabled) return;
+      const rect = photo.getBoundingClientRect();
+      const dx = mouse.x - rect.left - rect.width/2;
+      const dy = mouse.y - rect.top - rect.height/2;
+      aim(Math.tanh(dx*3.6/rect.width), Math.tanh(dy*3.6/rect.height));
+    }
     function canMove(e) {
       return active && enabled && e.isPrimary && !e.target.closest?.('button,a');
     }
     window.addEventListener('pointermove', e => {
-      if (!canMove(e)) return;
       if (e.pointerType === 'mouse') {
-        aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);
-      } else if (drag && drag.id === e.pointerId) {
+        mouse={x:e.clientX,y:e.clientY};
+        followMouse();
+      } else if (canMove(e) && drag && drag.id === e.pointerId) {
         const sensitivity = Math.min(innerWidth,innerHeight)*.26;
         aim((e.clientX-drag.x)/sensitivity, (e.clientY-drag.y)/sensitivity);
       }
@@ -426,7 +441,7 @@
       const u = rotation ? -aimY : aimX, v = rotation ? aimX : aimY;
       aim(u+step[0]*.28,v+step[1]*.28);
     });
-    document.documentElement.addEventListener('pointerleave',()=>aim(0,0));
+    document.documentElement.addEventListener('pointerleave',()=>{ mouse=null; aim(0,0); });
     document.addEventListener('visibilitychange',() => { ref=null; aim(0,0); });
     motionPreference.addEventListener('change',()=>{ enabled=!motionPreference.matches; update(); });
     canvas.addEventListener('webglcontextlost',event => {
@@ -441,12 +456,13 @@
     });
     label();
     return {
-      resize,
+      resize, requestTilt,
       enter() {
         active=true;
         update();
-        if (enabled && firstLook && coarse && innerHeight > innerWidth) {
-          notice(ask ? words.hint : words.drag);
+        followMouse();
+        if (enabled && !requesting && firstLook && coarse && innerHeight > innerWidth) {
+          notice(ask ? words.hint : orientation && !denied ? words.tilt : words.drag);
           firstLook=false;
         }
       },

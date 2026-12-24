@@ -29,7 +29,7 @@ The display image and full-resolution source both carry **© Antoni Barański**.
 ## Spatial view
 
 - Move the mouse or drag on a touchscreen. The arrow keys move the view and Home centers it.
-- On a phone, use HTTPS for orientation sensors. Tap **Enable tilt** when shown, then allow motion access. Dragging still works if you decline. Rotating the device resets the center.
+- On a phone, use HTTPS for orientation sensors. Opening the envelope with a tap or swipe requests motion access on browsers that require permission. If the browser requires a separate tap, use **Enable tilt**. Dragging still works if you decline. Rotating the device resets the center.
 - The **3D** control toggles motion. Devices with reduced motion enabled start with the photo still.
 
 The inverse depth map in `assets/depth.png` is specific to this photo. It was estimated locally with [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) at three resolutions and refined around the toys. The browser only needs the finished map and the photo. Replacing the photo requires a matching map.
