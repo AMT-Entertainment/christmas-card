@@ -11,11 +11,14 @@
   <link rel="icon" href="assets/holly.svg">
   <link rel="preload" href="assets/lining.svg" as="image">
   <link rel="preload" href="assets/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="font.css?v=1.1">
+  <link rel="stylesheet" href="style.css?v=1.1">
   <script defer src="scripts/paper.js"></script>
-  <script defer src="scripts/address.js"></script>
-  <script defer src="scripts/card.js"></script>
+  <script defer src="scripts/language.js?v=1.1"></script>
+  <script defer src="scripts/address.js?v=1.1"></script>
+  <script defer src="scripts/print.js?v=1.1"></script>
+  <script defer src="scripts/card.js?v=1.1"></script>
 </head>
 <body>
   <main id="stage">
@@ -40,9 +43,11 @@
         </div>
         <figure id="card">
           <div id="scene">
-            <img id="photo" src="assets/card.webp" width="4032" height="2577" fetchpriority="high"
+            <img id="photo" src="assets/card.webp?v=1.1" width="4032" height="2577" fetchpriority="high"
               alt="A green-capped toy elf shovels snow in front of a glowing Christmas truck, a snowman and a star-topped tree on a snowy village street." draggable="false">
+            <canvas id="greeting" width="1" height="1" aria-hidden="true"></canvas>
           </div>
+          <figcaption class="sr-only"></figcaption>
         </figure>
         <div id="pocket" class="surface">
           <div class="surface paper left"></div>
@@ -68,11 +73,12 @@
       <button id="expand" type="button" aria-label="Enlarge card" title="Enlarge card" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
       </button>
-      <a href="assets/card.jpg" download="Christmas.jpg" title="Save full-size photo" aria-label="Save full-size photo">
+      <button id="save" type="button" aria-label="Save personalized card">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-      </a>
+      </button>
     </div>
-    <noscript><a href="assets/card.jpg">Open your Christmas card</a></noscript>
+    <p id="downloadStatus" role="status"></p>
+    <noscript><a href="assets/card.jpg?v=1.1">Open your Christmas card</a></noscript>
   </main>
 </body>
 </html>

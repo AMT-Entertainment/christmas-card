@@ -21,7 +21,7 @@ form { min-width: 0 }
 h1 { margin: 0 0 .6em; font-weight: normal; font-size: clamp(30px, 3.7vw, 46px); line-height: 1.12; letter-spacing: -.025em }
 .fields, .buttons { display: flex; gap: 16px; align-items: center }
 label { display: block; min-width: 0; margin-bottom: 20px; width: 100% }
-input {
+input, select {
   font: 16px/1.4 system-ui, sans-serif;
   color: inherit;
   background: white;
@@ -44,4 +44,12 @@ p { font: 14px/1.5 system-ui, sans-serif; min-height: 3em; margin-top: 15px }
   main { grid-template-columns: minmax(0,1fr); max-width: 510px; gap: 26px }
   .fields, .buttons { gap: 12px }
   label { margin-bottom: 14px }
+}
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23243951' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center / 16px no-repeat;
+  cursor: pointer;
+  min-height: 48px;
+  padding-right: 42px;
 }

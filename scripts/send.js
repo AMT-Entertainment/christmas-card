@@ -5,9 +5,16 @@
   const root = new URL(location.protocol === 'file:' ? 'index.html' : './', location.href);
   $('baseLabel').hidden = !local;
 
+  const language = $('lang');
+  const params = new URLSearchParams(location.search);
+  language.value = params.has('lang') || params.has('language') ? window.cardLanguage.lang : 'de';
+  $('first').value = $('firstName').textContent;
+  $('last').value = $('lastName').textContent;
+
   function update() {
-    const first = $('first').value.trim(), last = $('last').value.trim();
-    window.addressCard(first, last);
+    const first = $('first').value.trim().replace(/\s+/gu, ' ');
+    const last = $('last').value.trim().replace(/\s+/gu, ' ');
+    window.addressCard(first, last, language.value);
     let href = new URL(root);
     if (local && base.value.trim()) {
       try {
@@ -22,9 +29,11 @@
         return;
       }
     }
+    href.searchParams.set('lang', language.value);
     if (first) href.searchParams.set('firstName', first);
     if (last) href.searchParams.set('lastName', last);
-    $('preview').href = link.value = href.href;
+    link.value = href.href;
+    $('preview').href = href.href;
     feedback.textContent = local && !base.value.trim()
       ? 'This preview link only works on this device. Enter your GitHub Pages URL to make a shareable link.'
       : 'Anyone with the link can see the names you enter.';

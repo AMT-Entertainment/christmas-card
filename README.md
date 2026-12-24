@@ -1,25 +1,35 @@
 # Christmas Post
 
-A Christmas card that opens with an upward swipe, tap, click, scroll, or Enter. The envelope turns over, opens its wax-sealed flap, and slides the photo out. The controls below the photo return to the envelope, enlarge the card, and save the full-resolution JPEG. The page follows the device’s reduced-motion preference.
+[Open the card](https://amt-entertainment.github.io/christmas-card/) · [Make a personalized link](https://amt-entertainment.github.io/christmas-card/send.html)
 
-## Make a link
+Swipe up, tap, click, scroll, or press Enter to turn over the envelope and open its wax-sealed flap. The three buttons below the photo return to the envelope, enlarge the card, and save a personalized JPEG. The page respects the device’s reduced-motion preference.
 
-Open [the link maker](send.html) on the hosted site. Enter a first and last name, preview the envelope, and choose **Copy link**. The first and last names go on separate address lines. Leaving either field empty leaves that line blank.
+## Send a card
 
-You can also append `?firstName=Anna&lastName=Kowalska` to the site URL. Use `+` for spaces, as in `?firstName=Mary+Jane&lastName=de+Vries`. The link maker handles accents, ampersands and other special characters automatically.
+1. Open the [link maker](https://amt-entertainment.github.io/christmas-card/send.html) and enter a first and last name. Both are optional.
+2. Select **Deutsch**, **Polski**, or **English**. The language changes the greeting on the envelope, the text on the photo, and the recipient’s controls.
+3. Choose **Preview card** to see what your friend will receive. Use **Copy link** to share it.
 
-The names are visible in the URL, including to anyone who receives the link. The page uses local assets and has no analytics, mailing list, or database.
+The envelope shows the first and last names on separate address lines. The photo uses the first name exactly as entered on a new line. With no first name, only the greeting appears.
 
-## GitHub Pages
+| Language | Example | Greeting on the photo |
+| --- | --- | --- |
+| German | [`?lang=de&firstName=Anna&lastName=Schmidt`](https://amt-entertainment.github.io/christmas-card/?lang=de&firstName=Anna&lastName=Schmidt) | Frohe Weihnachten,<br>Anna! |
+| Polish | [`?lang=pl&firstName=Ola&lastName=Kowalska`](https://amt-entertainment.github.io/christmas-card/?lang=pl&firstName=Ola&lastName=Kowalska) | Wesołych Świąt,<br>Ola! |
+| English | [`?lang=en&firstName=Alex`](https://amt-entertainment.github.io/christmas-card/?lang=en&firstName=Alex) | Merry Christmas,<br>Alex! |
 
-In the repository’s **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, and save. See [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Once published, use the URL shown in Pages. Append `send.html` to its trailing slash to open the link maker.
+The link maker starts in German. Existing links without a language still open in English. Use the link maker to encode accents, spaces, and other special characters automatically.
 
-For local preview, run `python3 -m http.server 8000 --bind 127.0.0.1` from this folder and open [the card](http://127.0.0.1:8000/) or [the link maker](http://127.0.0.1:8000/send.html).
+Anyone with the URL can see the names. The site has no tracking, database, or external fonts. The browser prepares the personalized download on the recipient’s device.
 
-## Files
+## Photo and fonts
 
-- `index.html`, `style.css`, and `scripts/card.js` control the folds, reveal, gestures and viewer.
-- `scripts/paper.js` draws the paper and airmail printing. The postage, seal, lining and holly are SVGs.
-- `send.html` and `scripts/send.js` create links. Both pages use `scripts/address.js` for the address.
-- `assets/card.webp` is the lightweight display copy. `assets/card.jpg` is the full-size download with the camera metadata removed.
-- [Great Vibes](assets/font-license.txt) is bundled under the SIL Open Font License.
+The display image and full-resolution source both carry **© Antoni Barański**. The download combines the full-size image and greeting into a single 4032 × 2577 JPEG. The greeting and credit use white Playfair Display. The image is flat and uses no motion sensors.
+
+[Great Vibes](assets/font-license.txt) and [Playfair Display](assets/playfair-license.txt) are bundled under the SIL Open Font License.
+
+## Local preview and GitHub Pages
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from this folder, then open [the card](http://127.0.0.1:8000/) or [the link maker](http://127.0.0.1:8000/send.html).
+
+GitHub Pages publishes the root of `main` directly. No build step or secrets are required. See [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).

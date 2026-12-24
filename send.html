@@ -9,12 +9,13 @@
   <title>Address your Christmas card</title>
   <link rel="icon" href="assets/holly.svg">
   <link rel="preload" href="assets/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="font.css?v=1.1">
+  <link rel="stylesheet" href="style.css?v=1.1">
   <script defer src="scripts/paper.js"></script>
-  <script defer src="scripts/address.js"></script>
-  <link rel="stylesheet" href="send.css">
-  <script defer src="scripts/send.js"></script>
+  <script defer src="scripts/language.js?v=1.1"></script>
+  <script defer src="scripts/address.js?v=1.1"></script>
+  <link rel="stylesheet" href="send.css?v=1.1">
+  <script defer src="scripts/send.js?v=1.1"></script>
 </head>
 <body>
   <main>
@@ -42,6 +43,13 @@
           <input id="last" autocomplete="off" placeholder="Last name" autocapitalize="words">
         </label>
       </div>
+      <label>Language
+        <select id="lang">
+          <option value="de" lang="de">Deutsch</option>
+          <option value="pl" lang="pl">Polski</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </label>
       <label id="baseLabel" hidden>Published card URL
         <input type="url" id="base" placeholder="https://yourname.github.io/christmas/" autocomplete="off">
       </label>

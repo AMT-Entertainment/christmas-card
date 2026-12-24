@@ -31,6 +31,7 @@
       const bottom = (height + finalWidth/ratio) / 2 - room * .33;
       actions.style.top = Math.min(height - 50 - inset, bottom + Math.min(height * .034, 36)) + 'px';
     }
+    window.sizeGreeting?.(finalWidth);
     render(progress);
   }
 
@@ -99,7 +100,7 @@
     big = on;
     stage.classList.toggle('big', on);
     expand.setAttribute('aria-pressed', String(on));
-    expand.setAttribute('aria-label', expand.title = on ? 'Fit card' : 'Enlarge card');
+    expand.setAttribute('aria-label', expand.title = on ? window.cardLanguage.copy.fit : window.cardLanguage.copy.enlarge);
     expand.querySelector('path').setAttribute('d',on ?
       'M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4' : 'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');
     const before = card.style.transform;

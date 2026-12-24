@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const face = $('face'), letter = $('letter'), openButton = $('open');
+  const face = $('face'), letter = $('letter');
   const params = new URLSearchParams(location.search);
   // Dedicated fields let a family name contain spaces. Keep single-name links
   // compatible with the earlier ?to= and ?name= format.
@@ -11,17 +11,17 @@
     }
     return '';
   };
-  let first = value('firstName', 'first'), last = value('lastName', 'last');
+  let first = value('firstName', 'firstname', 'first'), last = value('lastName', 'lastname', 'last');
   if (!first && !last) {
     const [given, ...rest] = value('to', 'name').split(' ');
     first = given;
     last = rest.join(' ');
   }
-  function setRecipient(first,last) {
+  function setRecipient(first, last, language = window.cardLanguage.lang) {
     $('firstName').textContent = first;
     $('lastName').textContent = last;
-    const recipient = [first,last].filter(Boolean).join(' ');
-    if (openButton) openButton.setAttribute('aria-label', 'Open Christmas card' + (recipient ? ' for ' + recipient : ''));
+    $('dedication').lang = language;
+    $('dedication').textContent = window.cardLanguage.messages[language].greeting;
     fitText();
   }
 
