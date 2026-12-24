@@ -12,6 +12,15 @@
   const ratio = 4032/2577;
   let progress = 0, target = 0, frame = 0, drag, big = false, keyboard = false;
   let width, height, baseWidth, baseHeight, lift, finalWidth, finalY, angle;
+  let noticeTimer;
+  function notice(message) {
+    clearTimeout(noticeTimer);
+    $('status').textContent = message;
+    if (message) noticeTimer = setTimeout(() => $('status').textContent = '', 3800);
+  }
+  const spatial = window.createSpatialView?.($('photo'), $('view'), $('motion'), notice);
+  if (!spatial) $('motion').hidden = true;
+
   function layout() {
     width = stage.clientWidth;
     height = stage.clientHeight;
@@ -33,6 +42,7 @@
     }
     window.sizeGreeting?.(finalWidth);
     render(progress);
+    spatial?.resize(finalWidth, angle);
   }
 
   // Every moving part follows the same reversible playhead. Swiping controls
@@ -79,6 +89,7 @@
     frame = 0;
     openButton.hidden = !!target;
     actions.hidden = !target;
+    if (target) spatial?.enter();
     if (keyboard) (target ? $('close') : openButton).focus({preventScroll:true});
   }
 
@@ -97,6 +108,7 @@
     frame = requestAnimationFrame(tick);
   }
   function enlarge(on) {
+    notice('');
     big = on;
     stage.classList.toggle('big', on);
     expand.setAttribute('aria-pressed', String(on));
@@ -111,6 +123,8 @@
   function closeCard() {
     if (!target || frame) return;
     if (big) { enlarge(false); card.getAnimations().forEach(a => a.cancel()); }
+    spatial?.leave();
+    notice('');
     actions.hidden = true;
     openButton.hidden = false;
     run(0);

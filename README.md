@@ -24,7 +24,17 @@ Anyone with the URL can see the names. The site has no tracking, database, or ex
 
 ## Photo and fonts
 
-The display image and full-resolution source both carry **© Antoni Barański**. The download combines the full-size image and greeting into a single 4032 × 2577 JPEG. The greeting and credit use white Playfair Display. The image is flat and uses no motion sensors.
+The display image and full-resolution source both carry **© Antoni Barański**. The download combines the full-size image and greeting into a single 4032 × 2577 JPEG. The greeting and credit use white Playfair Display. The greeting and credit stay fixed while the scene moves. Downloads are flat.
+
+## Spatial view
+
+- Move the mouse or drag on a touchscreen. The arrow keys move the view and Home centers it.
+- On a phone, use HTTPS for orientation sensors. Tap **Enable tilt** when shown, then allow motion access. Dragging still works if you decline. Rotating the device resets the center.
+- The **3D** control toggles motion. Devices with reduced motion enabled start with the photo still.
+
+The inverse depth map in `assets/depth.png` is specific to this photo. It was estimated locally with [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) at three resolutions and refined around the toys. The browser only needs the finished map and the photo. Replacing the photo requires a matching map.
+
+`scripts/spatial.js` projects depth samples into a new view with WebGL 2, blends their depth using Gaussian footprints, and uses the photograph to resolve the colors. The camera has a small travel range because one photograph cannot show everything behind an object. A lower-resolution Canvas fallback also uses the map when WebGL is unavailable.
 
 [Great Vibes](assets/font-license.txt) and [Playfair Display](assets/playfair-license.txt) are bundled under the SIL Open Font License.
 

@@ -51,7 +51,7 @@ button, a {
   border-radius: var(--corner);
 }
 #letter { pointer-events: none; container-type: inline-size }
-.surface, #flap, #stock, #wear, #scene, #photo {
+.surface, #flap, #stock, #wear, #scene, #photo, #view {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -178,6 +178,8 @@ button, a {
 }
 #scene { overflow: hidden; border-radius: inherit }
 #photo { display: block; object-fit: cover }
+#view { opacity: 0; transition: opacity .32s ease }
+#view.ready { opacity: 1 }
 #actions {
   display: flex;
   align-items: center;
@@ -197,10 +199,27 @@ button, a {
   transition: background .2s, color .2s;
 }
 #actions svg { width: 21px; height: 21px; stroke-width: 1.55 }
+#motion { padding: 0 12px }
+#motion[aria-pressed=true] svg { color: var(--red) }
 @media (hover: hover) { #actions > *:hover { background: #f9efe3; color: var(--red) } }
+#status {
+  pointer-events: none;
+  position: absolute;
+  bottom: max(8%, env(safe-area-inset-bottom));
+  font: 16px/1.4 Georgia, serif;
+  text-align: center;
+  max-width: 90%;
+  border-radius: 1.5em;
+}
+#status:not(:empty) { padding: .5em 1em; background: #ffffffed; animation: appear .5s ease both }
+@media (orientation: landscape) {
+  #status { top: 10px; bottom: auto }
+}
 #stage.big { background: #10191e; color: white }
 .big #actions { background: #0c151fbd; border-radius: 2em; opacity: .85; padding: 0 6px }
 .big #card { outline: 0; box-shadow: none; border-radius: 0 }
+.big #motion[aria-pressed=true] svg { color: #fac294 }
+.big #status { color: var(--ink) }
 @keyframes appear { from { opacity: 0; transform: translateY(8px) } }
 @media (max-height: 540px) {
   :root { --width: min(85vw, 94svh); --gap: 9px; --lift: 31px }
@@ -253,4 +272,13 @@ html:is([lang=de], [lang=pl]) .prompt::before,
 html:is([lang=de], [lang=pl]) .prompt::after { width: min(6vw, 36px) }
 @media (max-width: 380px) {
   html:is([lang=de], [lang=pl]) .prompt { font-size: 11px; letter-spacing: .065em }
+}
+
+/* Fade into the stationary print beneath the canvas before the photo credit. */
+#view {
+  -webkit-mask-image: linear-gradient(black 85%, transparent 92%);
+  mask-image: linear-gradient(black 85%, transparent 92%);
+}
+@media (max-width: 375px) {
+  #motion { padding: 0 5px; font-size: 14px; gap: 5px }
 }
