@@ -93,8 +93,36 @@
     if (keyboard) (target ? $('close') : openButton).focus({preventScroll:true});
   }
 
-  function run(end, gesture = true) {
-    if (end && gesture) spatial?.requestTilt();
+  const choice = $('choice');
+  let chosen = !spatial || !choice.showModal;
+  const touch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+  const texts = {
+    en: ['Open in 3D?', 'Tilt your phone or drag to look around. Your browser may ask for motion access.', 'Move your mouse to explore the scene.', '3D off', '3D on'],
+    de: ['In 3D öffnen?', 'Neige dein Handy oder wische über das Foto. Dein Browser fragt eventuell nach Zugriff auf die Bewegungssensoren.', 'Bewege die Maus, um dich umzusehen.', 'Ohne 3D', 'Mit 3D'],
+    pl: ['Otworzyć w 3D?', 'Przechyl telefon lub przesuń palcem po zdjęciu. Przeglądarka może poprosić o dostęp do czujników ruchu.', 'Poruszaj myszką, żeby się rozejrzeć.', 'Bez 3D', 'Włącz 3D']
+  }[window.cardLanguage.lang];
+  $('choiceTitle').textContent = texts[0];
+  $('choiceNote').textContent = texts[touch ? 1 : 2];
+  $('still').textContent = texts[3];
+  $('depth').textContent = texts[4];
+  async function choose(on) {
+    if (chosen) return;
+    chosen = true;
+    await spatial.choose(on);
+    choice.close();
+    run(1);
+  }
+  $('still').onclick = () => choose(false);
+  $('depth').onclick = () => choose(true);
+  choice.oncancel = e => { if (chosen) e.preventDefault(); };
+
+  function run(end) {
+    if (choice.open) return;
+    if (end && !chosen) {
+      choice.showModal();
+      $(reduced.matches ? 'still' : 'depth').focus();
+      return;
+    }
     cancelAnimationFrame(frame);
     target = end;
     const start = progress;
@@ -147,7 +175,7 @@
     if (!drag || drag.id !== e.pointerId) return;
     const dy = drag.y - e.clientY;
     if (Math.hypot(dy, e.clientX-drag.x) > 8) suppressClick = true;
-    if (suppressClick && !reduced.matches) {
+    if (chosen && suppressClick && !reduced.matches) {
       render(.33 * (1 - Math.exp(-Math.max(0,dy-5) / Math.min(195, height*.24))));
     }
   });
@@ -161,9 +189,10 @@
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
   window.addEventListener('wheel', e => {
-    if (!target && !frame && !drag && !e.ctrlKey && e.deltaY > 8) run(1, false);
+    if (!target && !frame && !drag && !e.ctrlKey && e.deltaY > 8) run(1);
   }, {passive:true});
   window.addEventListener('keydown', e => {
+    if (choice.open) return;
     keyboard = true;
     if (e.key === 'Escape') big ? enlarge(false) : closeCard();
     if (!frame && !target && ['ArrowUp','Enter',' '].includes(e.key)) {

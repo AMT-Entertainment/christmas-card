@@ -2,7 +2,7 @@
 
 [Open the card](https://amt-entertainment.github.io/christmas-card/) · [Make a personalized link](https://amt-entertainment.github.io/christmas-card/send.html)
 
-Swipe up, tap, click, scroll, or press Enter to turn over the envelope and open its wax-sealed flap. The three buttons below the photo return to the envelope, enlarge the card, and save a personalized JPEG. The page respects the device’s reduced-motion preference.
+Swipe up, tap, click, scroll, or press Enter to turn over the envelope and open its wax-sealed flap. Choose 3D or a still photo before the animation starts. The buttons below the photo switch motion on or off, return to the envelope, enlarge the card, and save a personalized JPEG. The page respects the device’s reduced-motion preference.
 
 ## Send a card
 
@@ -24,13 +24,13 @@ Anyone with the URL can see the names. The site has no tracking, database, or ex
 
 ## Photo and fonts
 
-The display image and full-resolution source both carry **© Antoni Barański**. The download combines the full-size image and greeting into a single 4032 × 2577 JPEG. The greeting and credit use white Playfair Display. The greeting and credit stay fixed while the scene moves. Downloads are flat.
+The display uses a separate text overlay. The full-resolution download includes **© Antoni Barański**. The download combines the full-size image and greeting into a single 4032 × 2577 JPEG. The greeting and credit use white Playfair Display. The greeting and credit stay fixed while the scene moves. Downloads are flat.
 
 ## Spatial view
 
 - Move the mouse or drag on a touchscreen. The arrow keys move the view and Home centers it.
-- On a phone, use HTTPS for orientation sensors. Opening the envelope with a tap or swipe requests motion access on browsers that require permission. If the browser requires a separate tap, use **Enable tilt**. Dragging still works if you decline. Rotating the device resets the center.
-- The **3D** control toggles motion. Devices with reduced motion enabled start with the photo still.
+- On a phone, use HTTPS for orientation sensors. Choosing 3D requests motion access on browsers that require permission. If the browser requires a separate tap, use **Enable tilt**. Dragging still works if you decline. Rotating the device resets the center.
+- The **3D** control toggles motion. Reduced motion puts initial focus on the still option.
 
 The inverse depth map in `assets/depth.png` is specific to this photo. It was estimated locally with [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) at three resolutions and refined around the toys. The browser only needs the finished map and the photo. Replacing the photo requires a matching map.
 

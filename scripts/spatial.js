@@ -102,9 +102,9 @@
     const draw=(x,y)=>{
       const dx=x*w*.028, dy=y*h*.026;
       for(let j=0,i=0;j<h;j++) {
-        const ey=dy*Math.min(1,j/25,(h-1-j)/25);
+        const ey=dy*Math.min(1,j/16,(h-1-j)/16);
         for(let k=0;k<w;k++,i++) {
-          const ex=dx*Math.min(1,k/32,(w-1-k)/32);
+          const ex=dx*Math.min(1,k/24,(w-1-k)/24);
           const z=distance[i];
           const d=(z+distance[i-Math.round(z*ey)*w-Math.round(z*ex)])*.5;
           const u=k-d*ex,v=j-d*ey;
@@ -146,8 +146,7 @@
       void main() {
         vec2 uv = point.xy * vec2(1., ${ratio}) / point.z;
         disparity = 1. / point.z - .12;
-        vec2 edge = smoothstep(vec2(0.), vec2(.085), .5-abs(uv));
-        uv += camera * (disparity - .39) * edge;
+        uv += camera * (disparity - .39);
         gl_Position = vec4(uv*2.,0.,1.);
         gl_PointSize = 7.;
       }`, `
@@ -210,7 +209,7 @@
         return mix(actual,sum/total,fade);
       }
       void main() {
-        vec2 delta = camera * smoothstep(vec2(0.),vec2(.085),min(uv,1.-uv));
+        vec2 delta = camera;
         vec4 field = texture(projected,uv);
         float d = field.r / max(.001,field.a);
         vec2 at = uv - delta*(d-.39);
@@ -304,9 +303,9 @@
     let mouse, requesting = false, width, rotation, active = false, ref, drag, draw, pending, failed = false;
     let x = 0, y = 0, aimX = 0, aimY = 0, frame = 0, last = 0;
     function label() {
-      const text = ask ? words.allow : (enabled ? words.on : words.off);
+      const text = ask && enabled ? words.allow : (enabled ? words.on : words.off);
       button.querySelector('span').textContent = text;
-      button.title = ask ? words.permission : enabled ? words.disable : words.enable;
+      button.title = ask && enabled ? words.permission : enabled ? words.disable : words.enable;
       button.setAttribute('aria-pressed',String(enabled && !ask));
     }
     function render(now) {
@@ -351,6 +350,7 @@
       }).catch(() => {
         failed=true;
         button.hidden=true;
+        photo.classList.remove('overscan');
       }).finally(() => {
         pending=null;
         schedule();
@@ -368,6 +368,7 @@
     }
     function update() {
       label();
+      photo.classList.toggle('overscan', enabled && !failed);
       ref=null;
       window.removeEventListener('deviceorientation',tilt);
       if (active && enabled) {
@@ -400,7 +401,7 @@
       }
     }
     button.addEventListener('click', () => {
-      if (ask) { enabled=true; requestTilt(); return; }
+      if (ask && !enabled) { enabled=true; requestTilt(); return; }
       enabled=!enabled;
       update();
     });
@@ -456,7 +457,17 @@
     });
     label();
     return {
-      resize, requestTilt,
+      resize,
+      async choose(on) {
+        enabled = on;
+        firstLook = false;
+        if (on) {
+          const permission = requestTilt();
+          prepare();
+          await permission;
+        }
+        update();
+      },
       enter() {
         active=true;
         update();

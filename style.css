@@ -178,7 +178,7 @@ button, a {
 }
 #scene { overflow: hidden; border-radius: inherit }
 #photo { display: block; object-fit: cover }
-#view { opacity: 0; transition: opacity .32s ease }
+#view { opacity: 0 }
 #view.ready { opacity: 1 }
 #actions {
   display: flex;
@@ -274,11 +274,28 @@ html:is([lang=de], [lang=pl]) .prompt::after { width: min(6vw, 36px) }
   html:is([lang=de], [lang=pl]) .prompt { font-size: 11px; letter-spacing: .065em }
 }
 
-/* Fade into the stationary print beneath the canvas before the photo credit. */
-#view {
-  -webkit-mask-image: linear-gradient(black 85%, transparent 92%);
-  mask-image: linear-gradient(black 85%, transparent 92%);
+/* Overscan the moving texture so the camera never reaches its edge. */
+#view, #photo.overscan { transform: scale(1.075) }
+#scene { container-type: inline-size }
+#credit {
+  position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-end;
+  padding: 0 2.9% 2.1%; color: white; font: 500 1.98cqw/1 'Playfair Display', serif;
+  background: linear-gradient(transparent 85.5%, rgba(9,17,26,.55));
+  text-shadow: 0 .1cqw .4cqw #000b;
 }
+#choice {
+  width: min(390px,92vw); border: 1px solid #d5bd98; padding: 26px 23px;
+  color: var(--ink); background: #fff9ec; text-align: center; border-radius: 15px;
+  box-shadow: 0 20px 70px #1e130d33;
+}
+#choice::backdrop { background: #14203366; backdrop-filter: blur(4px) }
+#choice h2 { font: 500 27px/1.2 'Playfair Display', Georgia, serif; margin: 10px 0 }
+#choice p { font: 16px/1.45 Georgia, serif; margin-bottom: 22px }
+#choice div { display: flex; gap: 10px }
+#choice button { flex: 1; padding: 13px 4px; font: 500 16px/1.3 Georgia, serif; border-radius: 8px; border: 1px solid #cfb995 }
+#choice #depth { color: white; background: #952f2b; border-color: #952f2b }
+#choice button:hover { filter: brightness(.92); box-shadow: inset 0 0 0 1px currentColor }
+@media (max-height: 390px) { #choice img { display: none } #choice { padding: 14px } }
 @media (max-width: 375px) {
   #motion { padding: 0 5px; font-size: 14px; gap: 5px }
 }

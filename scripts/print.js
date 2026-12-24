@@ -13,8 +13,12 @@
   document.title = copy.greeting;
   document.querySelector('.prompt').textContent = copy.swipe;
   photo.alt = copy.alt;
-  if (photo.complete && !photo.naturalWidth) photo.src = fullSize;
-  else photo.addEventListener('error', () => { photo.src = fullSize; }, {once:true});
+  function fallback() {
+    $('credit').hidden = true;
+    photo.src = fullSize;
+  }
+  if (photo.complete && !photo.naturalWidth) fallback();
+  else photo.addEventListener('error', fallback, {once:true});
   document.querySelector('figcaption').textContent = label + ' © Antoni Barański';
   $('open').setAttribute('aria-label', [copy.open, first, last].filter(Boolean).join(' '));
   for (const id of ['close', 'expand', 'save']) {
@@ -23,8 +27,7 @@
     $(id).title = text;
   }
 
-  // Draw the same typography at screen and export resolutions. Both image
-  // files already include the credit, so it only appears once.
+  // The screen credit is a separate layer. The full-size JPEG already includes it.
   function draw(canvas, source) {
     const ctx = canvas.getContext('2d');
     const w = canvas.width, h = canvas.height;
