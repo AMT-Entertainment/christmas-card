@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A little Christmas post, just for you.">
+  <meta name="referrer" content="no-referrer">
+  <title>Christmas Post</title>
+  <link rel="icon" href="assets/holly.svg">
+  <link rel="preload" href="assets/lining.svg" as="image">
+  <link rel="preload" href="assets/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scripts/paper.js"></script>
+  <script defer src="scripts/address.js"></script>
+  <script defer src="scripts/card.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <div id="letter">
+      <div id="face" class="surface paper">
+        <canvas id="stock" aria-hidden="true"></canvas>
+        <img class="stamp" src="assets/stamp.svg" alt="" draggable="false">
+        <img class="postmark" src="assets/postmark.svg" alt="" draggable="false">
+        <div id="address">
+          <div><bdi id="firstName"></bdi></div>
+          <div><bdi id="lastName"></bdi></div>
+        </div>
+        <span id="dedication">Merry Christmas</span>
+        <img class="holly" src="assets/holly.svg" alt="" draggable="false">
+        <canvas id="wear" aria-hidden="true"></canvas>
+      </div>
+      <div id="back" class="surface" hidden>
+        <div id="inside" class="surface lining"></div>
+        <div id="flap">
+          <div class="surface paper fold"></div>
+          <img src="assets/seal.svg" class="seal" alt="" draggable="false">
+        </div>
+        <figure id="card">
+          <div id="scene">
+            <img id="photo" src="assets/card.webp" width="4032" height="2577" fetchpriority="high"
+              alt="A green-capped toy elf shovels snow in front of a glowing Christmas truck, a snowman and a star-topped tree on a snowy village street." draggable="false">
+          </div>
+        </figure>
+        <div id="pocket" class="surface">
+          <div class="surface paper left"></div>
+          <div class="surface paper right"></div>
+          <div class="surface bottom"><div class="surface paper"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <button id="open" type="button" aria-label="Open your Christmas card">
+      <span class="invitation">
+        <svg width="32" height="27" viewBox="0 0 32 27" aria-hidden="true">
+          <path d="M5 14 16 4 27 14M5 23 16 13 27 23" />
+        </svg>
+        <span class="prompt">Swipe up to open</span>
+      </span>
+    </button>
+
+    <div id="actions" hidden>
+      <button id="close" type="button" aria-label="Return to envelope" title="Return to envelope">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.75"/><path d="m3 6 8 7q1 1 2 0l8-7M3 18l6-6m12 6-6-6"/></svg>
+      </button>
+      <button id="expand" type="button" aria-label="Enlarge card" title="Enlarge card" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+      <a href="assets/card.jpg" download="Christmas.jpg" title="Save full-size photo" aria-label="Save full-size photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      </a>
+    </div>
+    <noscript><a href="assets/card.jpg">Open your Christmas card</a></noscript>
+  </main>
+</body>
+</html>

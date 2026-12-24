@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 274">
+ <defs>
+  <path id="arc" d="M37 137 A100 100 0 0 1 237 137"/>
+  <path id="low" d="M22 137 A115 115 0 0 0 252 137"/>
+  <path id="star" d="M0-12 3-4 12-4 5 2 7 11 0 6-7 11-5 2-12-4-3-4Z"/>
+  <path id="wave" d="M247 0C297-9 305-29 354-15S417 1 459-13 523-25 558-18"/>
+  <filter id="rub" x="-4%" y="-4%" width="108%" height="108%">
+   <feTurbulence baseFrequency=".39" numOctaves="3" seed="12" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="print"/>
+   <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -0.42"/>
+   <feComposite in="print" operator="in"/>
+  </filter>
+ </defs>
+ <g filter="url(#rub)" fill="#302b28">
+  <g stroke="#302b28" stroke-width="5" fill="none" transform="rotate(-3 260 135)">
+   <use href="#wave" y="79"/><use href="#wave" y="111"/><use href="#wave" y="143"/>
+   <use href="#wave" y="175"/><use href="#wave" y="207"/>
+  </g>
+  <g transform="rotate(-13 137 137)" font-family="Georgia,serif" text-anchor="middle" font-weight="bold">
+   <g stroke="#302b28" fill="none">
+    <circle cx="137" cy="137" r="128" stroke-width="6"/>
+    <circle cx="137" cy="137" r="119" stroke-width="1.8"/>
+    <circle cx="137" cy="137" r="86" stroke-width="3.3"/>
+    <path d="M59 106H215M59 168H215" stroke-width="3.5"/>
+   </g>
+   <text letter-spacing="3.4" font-size="26"><textPath href="#arc" startOffset="50%">NORTH POLE</textPath></text>
+   <text letter-spacing="6" font-size="25"><textPath href="#low" startOffset="50%">AIR MAIL</textPath></text>
+   <text x="137" y="149" font-size="34" textLength="148" lengthAdjust="spacingAndGlyphs">DEC 24</text>
+   <text x="137" y="201" font-size="28" letter-spacing="2">2026</text>
+   <use href="#star" x="137" y="80"/><use href="#star" x="34" y="140"/><use href="#star" x="240" y="140"/>
+  </g>
+ </g>
+</svg>

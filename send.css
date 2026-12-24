@@ -1,0 +1,47 @@
+body {
+  overflow: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+  font: 16px/1.5 Georgia, serif;
+}
+main {
+  display: grid;
+  align-content: center;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: clamp(36px,6vw,88px);
+  width: min(91%, 1250px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 4svh 0;
+}
+#letter { position: relative; width: 100%; margin: 0; user-select: none }
+form { min-width: 0 }
+h1 { margin: 0 0 .6em; font-weight: normal; font-size: clamp(30px, 3.7vw, 46px); line-height: 1.12; letter-spacing: -.025em }
+.fields, .buttons { display: flex; gap: 16px; align-items: center }
+label { display: block; min-width: 0; margin-bottom: 20px; width: 100% }
+input {
+  font: 16px/1.4 system-ui, sans-serif;
+  color: inherit;
+  background: white;
+  border: 1px solid #c6b59b;
+  border-radius: 6px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 5px;
+  min-width: 0;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#url { background: #fdf8ef; font-size: 15px }
+button, a { text-align: center; flex: 1; padding: 12px 0 }
+button { background: #972b27; color: white; border-radius: 6px }
+button:hover { background: #79211f }
+a:hover { text-decoration: underline }
+p { font: 14px/1.5 system-ui, sans-serif; min-height: 3em; margin-top: 15px }
+@media (max-width: 840px) {
+  main { grid-template-columns: minmax(0,1fr); max-width: 510px; gap: 26px }
+  .fields, .buttons { gap: 12px }
+  label { margin-bottom: 14px }
+}
